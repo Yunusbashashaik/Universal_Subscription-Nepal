@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yunusbashashaik.github.io/Universal_Subscription-Nepal/sitemap.xml
