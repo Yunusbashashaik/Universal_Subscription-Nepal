@@ -1,6 +1,6 @@
 import { useSettings } from "../context/SettingsContext.jsx";
 import { UiIcon } from "./UiIcon.jsx";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import GlassModal from "./GlassModal.jsx";
 import {
   adminCreateService,
@@ -129,6 +129,8 @@ export default function AdminPanel({ open, onClose, t, previewOnly = false }) {
   const [view, setView] = useState("login");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const passwordFieldId = useId();
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
   const [busy, setBusy] = useState(false);
@@ -186,7 +188,8 @@ export default function AdminPanel({ open, onClose, t, previewOnly = false }) {
   );
 
   useEffect(() => {
-    if (!open) return;
+    setShowPassword(false);
+    if (!open) { setPassword(""); return; }
     if (previewOnly) { setView("login"); setChecking(false); return; }
     setError("");
     setConfirmContact(false);
@@ -240,6 +243,7 @@ export default function AdminPanel({ open, onClose, t, previewOnly = false }) {
       setToken(sessionToken);
       setTokenState(sessionToken);
       setPassword("");
+      setShowPassword(false);
       setView("dashboard");
       await prefetch(sessionToken);
     } catch (err) {
@@ -250,6 +254,8 @@ export default function AdminPanel({ open, onClose, t, previewOnly = false }) {
   };
 
   const logout = () => {
+    setPassword("");
+    setShowPassword(false);
     setToken("");
     setTokenState("");
     setView("login");
@@ -650,16 +656,34 @@ export default function AdminPanel({ open, onClose, t, previewOnly = false }) {
                   required
                 />
               </label>
-              <label>
-                <span className="polish-label"><UiIcon name="lock" className="admin-polish-icon"/>{t.adminPassword}</span>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete="current-password"
-                  required
-                />
-              </label>
+              <div className="admin-password-field">
+                <label htmlFor={passwordFieldId}>
+                  <span className="polish-label"><UiIcon name="lock" className="admin-polish-icon"/>{t.adminPassword}</span>
+                </label>
+                <div className="admin-password-input-wrap">
+                  <input
+                    id={passwordFieldId}
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="current-password"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="admin-password-toggle"
+                    aria-label={showPassword ? t.adminHidePassword : t.adminShowPassword}
+                    title={showPassword ? t.adminHidePassword : t.adminShowPassword}
+                    aria-pressed={showPassword}
+                    aria-controls={passwordFieldId}
+                    onClick={() => setShowPassword((visible) => !visible)}
+                  >
+                    <UiIcon name={showPassword ? "eye-off" : "eye"} />
+                  </button>
+                </div>
+              </div>
               {error ? <p className="error-text">{error}</p> : null}
               <button type="submit" className="btn btn-primary" disabled={busy}>
                 <UiIcon name="shield" className="admin-polish-icon"/>{busy ? t.adminWorking : t.adminSignIn}

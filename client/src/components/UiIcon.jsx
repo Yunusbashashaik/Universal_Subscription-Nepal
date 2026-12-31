@@ -71,6 +71,14 @@ export function UiIcon({ name, className = "ui-icon" }) {
           <path d="M13 2 5.5 13.2H12L11 22l7.5-12.5H12L13 2z" fill="currentColor" stroke="none" />
         </svg>
       );
+    case "eye":
+      return (
+        <svg {...common}><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+      );
+    case "eye-off":
+      return (
+        <svg {...common}><path d="M3 3l18 18M10 6.2c.6-.1 1.3-.2 2-.2 6 0 9.5 6 9.5 6a17 17 0 0 1-2.2 2.8M6.3 7.3A18 18 0 0 0 2.5 12s3.5 6 9.5 6c1.7 0 3.2-.5 4.5-1.2M10.2 10.2a2.7 2.7 0 0 0 3.6 3.6"/></svg>
+      );
     case "lock":
       return (
         <svg {...common}>

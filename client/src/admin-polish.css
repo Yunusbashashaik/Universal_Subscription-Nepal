@@ -176,3 +176,12 @@ body.rtl :is(.admin-tile-arrow,.admin-back-btn .admin-polish-icon,.complaint-bac
   html body .admin-fs,html body .admin-login-modal,.admin-login-mark::before{animation:none!important;}
   html body .admin-fs :is(.admin-dash-card,.admin-edit-section-btn){transition:none!important;transform:none!important;}
 }
+
+/* Password visibility remains a small, theme-aware control, not a submit button. */
+.admin-login-modal .admin-password-field{display:grid;gap:.35rem;min-width:0}
+.admin-login-modal .admin-password-input-wrap{position:relative;min-width:0}
+html body .admin-login-modal .admin-password-input-wrap input{padding-inline-end:3.6rem;min-height:48px}
+.admin-login-modal .admin-password-toggle{position:absolute;inset-inline-end:.18rem;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid transparent;border-radius:12px;color:var(--text);background:transparent;cursor:pointer;z-index:1;touch-action:manipulation}
+.admin-login-modal .admin-password-toggle:hover{background:var(--polish-surface);border-color:var(--polish-line);color:var(--t-a)}
+.admin-login-modal .admin-password-toggle:focus-visible{outline:2px solid var(--t-a);outline-offset:1px}
+.admin-login-modal .admin-password-toggle svg{width:21px;height:21px}
