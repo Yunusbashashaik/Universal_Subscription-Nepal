@@ -1,12 +1,12 @@
 // Whole-site design is one independent, backward-compatible settings row.
 export const WEBSITE_THEMES = Object.freeze([
-  {id:"original",en:"Original (current design)",ar:"मूल थिम",colors:["#3886ff","#a64aff"],description:"Existing Universal Subscription glass design"},
-  {id:"liquid",en:"Liquid Crystal",ar:"लिक्विड क्रिस्टल",colors:["#76ddf5","#d5b5ff"],description:"Fluid glass, ice-blue and lilac"},
+  {id:"original",en:"Original (current design)",ar:"मूल थिम",colors:["#79c9ff","#b48bff"],description:"Nepal Luxe midnight Himalaya glass ribbon"},
+  {id:"liquid",en:"Liquid Crystal",ar:"लिक्विड क्रिस्टल",colors:["#83cfff","#c8baff"],description:"Fluid glass, ice-blue and lilac"},
   {id:"aurora",en:"Aurora Flow",ar:"अरोरा फ्लो",colors:["#75efd2","#bf8aff"],description:"Twilight violet and luminous teal"},
   {id:"prism",en:"Holographic Prism",ar:"होलोग्राफिक प्रिज्म",colors:["#ffc0eb","#86e8fa"],description:"Iridescent metallic surfaces"},
-  {id:"clay",en:"Soft Clay",ar:"सफ्ट क्ले",colors:["#7663b0","#c5698d"],description:"Soft sculpted pastel surfaces"},
+  {id:"clay",en:"Soft Clay",ar:"सफ्ट क्ले",colors:["#98526b","#875f94"],description:"Soft sculpted pastel surfaces"},
   {id:"cosmic",en:"Cosmic Nebula",ar:"कस्मिक नेबुला",colors:["#ca8dff","#fa8dbd"],description:"Midnight violet and celestial glow"},
-  {id:"editorial",en:"Editorial Luxe",ar:"एडिटोरियल लक्स",colors:["#ad5b37","#aa6e3a"],description:"Pearl paper and refined typography"},
+  {id:"editorial",en:"Editorial Luxe",ar:"एडिटोरियल लक्स",colors:["#935530","#805930"],description:"Pearl paper and refined typography"},
   {id:"jade",en:"Frosted Jade",ar:"फ्रस्टेड जेड",colors:["#8de8be","#b9e8df"],description:"Translucent jade and mint reflections"},
 ]);
 export const INTRO_TIMINGS = Object.freeze({
