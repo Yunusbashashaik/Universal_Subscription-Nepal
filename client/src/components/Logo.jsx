@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
-import brandLoopWebm from "../assets/sh-brand-loop.webm";
-import brandLoopMp4 from "../assets/sh-brand-loop.mp4";
+import brandLoopWebm from "../assets/us-brand-loop.webm";
+import brandLoopMp4 from "../assets/us-brand-loop.mp4";
+import usBrandPoster from "../assets/us-brand-poster.jpg";
 import { useSettings } from "../context/SettingsContext.jsx";
 import { localizedDesignText } from "@shared/websiteDesign.js";
 // Keep the original approved motion silent and looping. Do not decode off-screen
@@ -69,7 +70,7 @@ export default function Logo({ className = "", showTagline = false, lang = typeo
   return (
     <span className={`brand-logo ${className}`.trim()}>
       <span className="brand-mark-wrap" aria-hidden="true">
-        {animated && !designHeader?.logo ? <AnimatedBrandMark brandPoster={src} /> : <img className="brand-mark" src={designHeader?.logo || src} alt="" />}
+        {animated && !designHeader?.logo ? <AnimatedBrandMark brandPoster={usBrandPoster} /> : <img className="brand-mark" src={designHeader?.logo || src} alt="" />}
       </span>
       {!(headerLogo && designHeader?.brandName==="hide") && <span className="brand-text">
         <span className="brand-wordmark">{customName || <>
